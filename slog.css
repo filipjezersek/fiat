@@ -1,0 +1,73 @@
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(as-400.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:500;font-display:swap;src:url(as-500.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(as-700.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:800;font-display:swap;src:url(as-800.woff2) format("woff2")}
+
+:root{color-scheme:only light;--bg:#f2e6d7;--ink:#351021;--mut:#6e4c5d;--line:#dcc7b4;--soft:#faf1e5;--deep:#571633;--act:#84254d;--on:#fdf4ea;--sand:#e5c1b0;--fire:#9a560a;--dno:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + var(--dno));-webkit-tap-highlight-color:transparent}
+main{max-width:1120px;margin:auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:800;line-height:1.1;text-wrap:balance}h2{font-size:24px;margin:32px 0 12px}h1{font-size:34px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
+.mut{color:var(--mut)}[hidden]{display:none!important}.lnk{text-decoration:underline;color:var(--act);padding-inline:0;text-align:left}
+
+/* glava */
+header{position:relative;background:var(--deep);color:#fff;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+header>svg{display:block;width:100%;height:clamp(150px,27.5vw,290px)}
+.top{position:absolute;inset:env(safe-area-inset-top,0px) 0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;max-width:1120px;margin:auto}
+.top b{font-size:20px}#kdo{border:1.5px solid #ffffffb0;border-radius:22px;padding:0 16px;background:#4a1230b3}
+.road{max-width:1120px;margin:auto;padding:10px 16px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:15px}
+.bar{height:8px;border-radius:4px;background:#ffffff38}.bar i{display:block;width:0;height:100%;border-radius:4px;background:var(--sand)}
+
+/* zaklep */
+.zaklenjeno .top,.zaklenjeno .road,.zaklenjeno nav{display:none}
+#zaklep{max-width:440px;margin:12px auto 0;display:grid;gap:12px}
+#zaklep label{font-weight:700;margin-top:8px}
+#zaklep input{width:100%;font:16px/1.4 inherit;font-family:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--mut);border-radius:10px;padding:12px;min-height:50px}
+#zaklep button{background:var(--act);color:var(--on);border-radius:12px;font-weight:700;font-size:18px;min-height:52px}
+#zsp{min-height:3em;font-weight:500}
+
+/* namestitev in izbira imena */
+#namesti{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;background:var(--sand);color:#3a0b24;border-radius:14px;padding:14px 16px;margin-bottom:20px;line-height:1.35}
+#namesti>div:first-child{flex:1 1 230px}#namesti b{font-size:18px}
+.gumbi{display:flex;gap:14px;align-items:center}#ngu{background:#84254d;color:#fff;border-radius:10px;padding:0 18px;font-weight:700}#nne{color:#3a0b24}
+#izbira{background:var(--soft);padding:20px;border-radius:14px;margin-bottom:20px}#izbira h2{margin:0}
+#imena{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin:14px 0 6px}
+#imena button{background:var(--act);color:var(--on);border-radius:10px;font-weight:700;min-height:52px}
+
+/* dan in kljukice */
+#danes{max-width:680px;margin-inline:auto}
+.dan{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;margin-bottom:18px;text-align:center}
+.dan button{border:1.5px solid var(--line);border-radius:50%;width:44px;font-size:22px;line-height:1}.dan button:disabled{opacity:.3}
+#nazaj{border:0;border-radius:8px;width:auto;font-size:16px;color:var(--act);text-decoration:underline;grid-column:1/-1;margin:auto}
+.vrh{display:flex;justify-content:space-between;align-items:end;gap:12px}.vrh output{font-size:44px;font-weight:800;line-height:1;color:var(--act);font-variant-numeric:tabular-nums}
+#vse{width:100%;background:var(--act);color:var(--on);border-radius:12px;font-weight:700;font-size:18px;min-height:52px;margin:14px 0 6px}
+.vrsta{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.vrsta>button:first-child{flex:1;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;text-align:left;padding:9px 0;min-height:54px}
+.vrsta i{width:28px;height:28px;border:2px solid var(--mut);border-radius:8px;display:grid;place-items:center}
+.vrsta i svg{width:18px;visibility:hidden}.vrsta [aria-pressed=true] i{background:var(--act);border-color:var(--act);color:var(--on)}.vrsta [aria-pressed=true] svg{visibility:visible}
+.vrsta b{display:block;line-height:1.2;font-size:18px}.vrsta small{font-size:15px;line-height:1.25;display:block;color:var(--mut)}
+.vrsta.ne b{text-decoration:line-through;opacity:.6}.vrsta.ne i{border-style:dashed;opacity:.5}
+.nv{padding:0 12px;font-size:15px;border:1.5px solid var(--line);border-radius:10px;margin-left:8px}.nv[aria-pressed=true]{background:var(--sand);color:#3a0b24}
+#kljuke h3,#vsi h3{margin:22px 0 2px;font-size:17px;color:var(--act)}
+
+/* sestre in seznam dni */
+#bdan{margin:4px 0 16px}#sveze{font-size:15px;margin-top:14px}
+.brat{display:grid;gap:14px}@media(min-width:1000px){.brat{grid-template-columns:repeat(3,1fr)}}
+.oseba{background:var(--soft);border-radius:14px;padding:16px}.oseba>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.oseba h3{font-size:22px;overflow-wrap:anywhere}.oseba .st{font-size:34px;font-weight:800;color:var(--act);line-height:1}
+.oseba dl{display:grid;grid-template-columns:.7fr 1.2fr 1.1fr;gap:10px;margin:12px 0}.oseba dt{font-size:14px;color:var(--mut);line-height:1.2}.oseba dd{margin:0;font-weight:700;font-size:19px}
+.kol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:13px;color:var(--mut)}
+.kol button{min-height:36px;padding:0;border:1px solid var(--line);border-radius:7px;background:var(--bg);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kol .ni{background:none;border:1px dashed var(--mut)}.kol [class*=l]{border-color:transparent;color:var(--ink)}
+.kol .l1{background:color-mix(in srgb,var(--act) 20%,var(--soft))}.kol .l2{background:color-mix(in srgb,var(--act) 40%,var(--soft))}.kol .l3{background:color-mix(in srgb,var(--act) 82%,var(--soft));color:var(--on)}.kol .l4{background:var(--act);color:var(--on);font-weight:700}
+.kol .t{outline:2px solid var(--fire);outline-offset:1px}.kol [aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.pd{margin-top:10px;font-weight:500;min-height:1.5em}
+table{width:100%;border-collapse:collapse}th,td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}th:first-child{text-align:left;font-weight:500}thead th{font-weight:700}
+#vsi{max-width:680px;margin-inline:auto}#vsi h1{margin-bottom:4px}
+#vsi button{width:100%;display:grid;grid-template-columns:34px 1fr auto;gap:12px;text-align:left;padding:8px 0;border-bottom:1px solid var(--line);align-items:center;font-variant-numeric:tabular-nums}#vsi button>span:first-child{color:var(--mut)}#vsi b{display:block;line-height:1.2;font-weight:500}#vsi small{display:block;color:var(--mut);font-size:15px;line-height:1.25}#vsi .zd,#vsi .zd b,#vsi .zd>span:first-child{color:var(--fire);font-weight:800}
+
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);z-index:5;padding-bottom:var(--dno)}
+nav button{min-height:62px;font-size:15px;color:var(--mut);display:grid;justify-items:center;align-content:center;gap:2px}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav [aria-current=page]{color:var(--act);font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#tab td{white-space:nowrap}

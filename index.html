@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zasebna aplikacija</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#4a1230">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fiat">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="ikona-192.png">
+<link rel="apple-touch-icon" href="ikona-apple-180.png">
+<link rel="stylesheet" href="slog.css">
+</head>
+<body class="zaklenjeno">
+
+<header>
+<svg viewBox="-400 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1230"/><stop offset=".6" stop-color="#9c4067"/><stop offset="1" stop-color="#ecbfa2"/></linearGradient>
+<g id="cvet"><path d="M0 0C-14-4-28-14-32-28-19-27-7-16 0 0zM0 0C14-4 28-14 32-28 19-27 7-16 0 0z" fill="#ecc9bb"/><path d="M0 0C-11-10-19-25-15-40-5-33 0-17 0 0zM0 0C11-10 19-25 15-40 5-33 0-17 0 0z" fill="#f8e4d6"/><path d="M0 0C-9-12-9-30 0-45 9-30 9-12 0 0z" fill="#fffaf1"/><path d="M0-12-6-31M0-12V-34M0-12 6-31" fill="none" stroke="#d99a3d" stroke-width="1.3"/><path d="M-8-33h4v4h-4zM-2-37h4v4h-4zM4-33h4v4H4z" fill="#d99a3d"/></g>
+<g id="lilija"><path d="M0 0C-3-30 2-60 0-92" fill="none" stroke="#6d7d4c" stroke-width="3.4"/><path d="M0-8C-16-20-24-36-25-52-10-42-2-26 0-8zM0-24C14-34 21-48 22-62 9-54 1-40 0-24z" fill="#7f8f59"/><use href="#cvet" transform="translate(0 -90)"/></g></defs>
+<rect x="-400" width="1600" height="160" fill="url(#g)"/>
+<path d="M400 10l5 27 25 5-25 5-5 43-5-43-25-5 25-5z" fill="#fff0cf"/>
+<path d="M-400 160v-56c130-34 260 50 400-2 70-26 130-20 200-2 60 14 110 2 170-6 90-12 150 14 230 2 80-12 140-24 200 4 60 28 260-32 400-2v62z" fill="#8d3a5f"/>
+<path d="M-400 220v-92c150-34 280 12 400-8 90-20 170-8 250 10 60 14 110 12 150 4v86z" fill="#70244a"/><path d="M1200 220v-94c-140-32-290 14-400-14-90-16-170 0-240 18-60 14-110 10-160 4v86z" fill="#7d2c53"/>
+<path d="M393 133h14c5 22 38 52 160 87H233c122-35 155-65 160-87z" fill="#efdcc4"/>
+<path d="M-400 220v-48c150-30 290-4 400-18 80-14 160 0 230 30 22 10 36 22 44 36z" fill="#551638"/><path d="M1200 220v-52c-150-30-290-4-400-18-80-12-160 4-228 34-22 10-36 22-44 36z" fill="#5f1b3f"/>
+<g fill="#3a0b24"><path id="zena" d="M377 190c0-13 3-19 4.500-23-1.500-9 8.500-9 7 0 1.500 4 4.500 10 4.500 23z"/><path d="M394 181c0-12 2.600-17 4-21-1.400-8 7.400-8 6 0 1.400 4 4 9 4 21z"/><path d="M409 192c0-13 3-19 4.500-23-1.500-9 8.500-9 7 0 1.500 4 4.500 10 4.500 23z"/></g>
+<use href="#lilija" transform="translate(168 226) scale(1.080)"/><use href="#lilija" transform="translate(214 230) scale(.780) rotate(7)"/><use href="#lilija" transform="translate(126 232) scale(.800) rotate(-8)"/>
+<use href="#lilija" transform="translate(634 226) scale(1.080)"/><use href="#lilija" transform="translate(588 230) scale(.780) rotate(-7)"/><use href="#lilija" transform="translate(676 232) scale(.800) rotate(8)"/>
+</svg>
+<div class="top"><b>Fiat</b><button id="kdo" type="button">Kdo si?</button></div>
+<div class="road"><span id="kje"></span><div class="bar"><i id="pot"></i></div><span>Velika noč</span></div>
+</header>
+
+<main>
+<form id="zaklep">
+<h1>Zasebna aplikacija</h1>
+<p>Vstopiš samo s povabilom. Odpri povezavo, ki si jo dobila, ali jo prilepi sem.</p>
+<label for="povab">Povabilo</label>
+<input id="povab" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+<button type="submit">Odkleni</button>
+<p id="zsp" role="status"></p>
+<noscript>Aplikacija potrebuje JavaScript.</noscript>
+</form>
+
+<div id="vsebina" hidden>
+<section id="namesti" hidden>
+<div><b>Namesti na to napravo</b><p id="npo"></p></div>
+<div class="gumbi"><button id="ngu" type="button">Namesti</button><button id="nne" class="lnk" type="button">Ne zdaj</button></div>
+</section>
+
+<section id="izbira" hidden>
+<h2>Kdo si?</h2><p class="mut">Izbereš enkrat, ta naprava si zapomni.</p>
+<div id="imena"></div>
+<button id="zakleni" class="lnk" type="button">Zakleni to napravo</button>
+</section>
+
+<div id="danes">
+<div class="dan"><button id="prej" type="button" aria-label="Prejšnji dan">‹</button><div><b id="dd">1. dan</b><div class="mut" id="dt"></div></div><button id="nasl" type="button" aria-label="Naslednji dan">›</button><button id="nazaj" type="button" hidden>Nazaj na današnji dan</button></div>
+<section id="kljuke">
+<div class="vrh"><h1>Kako ti je šlo?</h1><output id="pct">–</output></div>
+<button id="vse" type="button">Vse mi je uspelo</button><div id="sez"></div>
+<button id="nev" class="lnk" type="button" aria-pressed="false">Nekaj ta dan ne velja (praznik, bolezen)</button>
+<p class="mut" id="stanje" role="status"></p>
+</section>
+</div>
+
+<section id="sestre" hidden><h1>Sestre</h1><p class="mut" id="bdan"></p><div class="brat" id="osebe"></div><h2>Kje gre težje</h2><p class="mut">Delež dni, ko je disciplina uspela.</p><table id="tab"></table><p class="mut" id="sveze"></p></section>
+<section id="vsi" hidden><h1>Vsi dnevi</h1><div id="sezn"></div></section>
+</div>
+</main>
+
+<nav aria-label="Pogledi"><button data-v="kljuke" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></svg>Kljukice</button><button data-v="sestre" type="button"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M16 14c3 0 6 2 6 5"/></svg>Sestre</button><button data-v="vsi" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2v5M16 2v5"/></svg>Vsi dnevi</button></nav>
+
+<script src="app.js"></script>
+</body>
+</html>
