@@ -71,3 +71,5 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
 nav button{min-height:62px;font-size:15px;color:var(--mut);display:grid;justify-items:center;align-content:center;gap:2px}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav [aria-current=page]{color:var(--act);font-weight:800}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #tab td{white-space:nowrap}
+.oseba .cilji{grid-template-columns:repeat(4,auto);justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}
+.vrsta>button:disabled{cursor:default;color:var(--mut)}.vrsta>button:disabled i{border-style:dashed;opacity:.6}
